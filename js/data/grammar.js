@@ -315,7 +315,85 @@
   };
 
   // Points de grammaire dans l'ordre d'apprentissage ; autres sujets utilisés par l'IA pour classer ses corrections
-  const ORDER = ['zijn_hebben', 'presens', 'vragen', 'de_het', 'negatie', 'getallen', 'modaal', 'woordvolgorde', 'bezittelijk', 'meervoud', 'registro', 'perfectum', 'bijvoeglijk', 'scheidbaar'];
+  T.imperfectum = {
+    label: 'L’imparfait (imperfectum)', level: 'A2',
+    gen: { tenses: ['imperfectum'] },
+    hint: 'Verbe à l’imperfectum',
+    fiche: `
+<p>L’<b>imperfectum</b> sert à raconter et à décrire le passé. À l’oral, on l’emploie surtout avec <b>zijn</b>, <b>hebben</b> et les verbes comme <b>moeten</b> ou <b>kunnen</b> : <i>Ik <b>was</b> moe. Ik <b>had</b> geen tijd. Ik <b>moest</b> werken.</i></p>
+<p><b>Verbes réguliers</b> : radical + <b>-te / -ten</b> ou <b>-de / -den</b>. Règle du <b>’t kofschip</b>, comme pour le participe : si le radical finit par t, k, f, s, ch ou p → <b>-te</b> ; sinon → <b>-de</b>.</p>
+<table><tr><th></th><th>werken</th><th>wonen</th></tr>
+<tr><td>ik / jij / hij / zij</td><td>werk<b>te</b></td><td>woon<b>de</b></td></tr>
+<tr><td>wij / jullie / zij</td><td>werk<b>ten</b></td><td>woon<b>den</b></td></tr></table>
+<p>Attention : on regarde la consonne de l’infinitif. <i>leven</i> → leef<b>de</b>, <i>reizen</i> → reis<b>de</b> (v et z ne sont pas dans ’t kofschip).</p>
+<p><b>Irréguliers fréquents</b> : zijn → <b>was / waren</b>, hebben → <b>had / hadden</b>, gaan → <b>ging</b>, komen → <b>kwam</b>, zien → <b>zag</b>, doen → <b>deed</b>, kunnen → <b>kon</b>, willen → <b>wilde</b>, moeten → <b>moest</b>.</p>
+<p>Astuce : deux formes seulement, une au singulier et une au pluriel. Pas de t ajouté pour jij ou hij.</p>`,
+    bank: [
+      { q: 'Gisteren (werken) ___ ik thuis.', a: ['werkte'] },
+      { q: 'Vorig jaar (wonen) ___ wij in Gent.', a: ['woonden'] },
+      { q: 'Ik (zijn) ___ gisteren erg moe.', a: ['was'] },
+      { q: 'Wij (hebben) ___ geen tijd.', a: ['hadden'] },
+      { q: 'Hij (gaan) ___ vorige week naar Antwerpen.', a: ['ging'] },
+      { q: 'Ik (moeten) ___ gisteren lang werken.', a: ['moest'] },
+      { q: 'Mijn ouders (zijn) ___ vorig jaar in Spanje.', a: ['waren'] },
+      { q: 'Het (regenen) ___ de hele dag.', a: ['regende'] },
+      { q: 'Ik (kunnen) ___ niet komen.', a: ['kon'] },
+      { q: 'Ik ___ tot vijf uur.', a: ['werkte'], opts: ['werkte', 'werkde'], expl: 'Werk finit par k, une lettre de ’t kofschip : -te.' },
+      { q: 'Gisteren (zien) ___ wij een film.', a: ['zagen'] },
+      { q: 'Ik (fietsen) ___ elke dag naar de universiteit.', a: ['fietste'] },
+    ],
+    speak: ['Wat deed je gisteren? Ik was…, ik had…, ik ging…', 'Waar woonde je als kind?'],
+  };
+
+  T.vergelijken = {
+    label: 'Comparer', level: 'A2',
+    hint: 'Comparatif ou superlatif',
+    fiche: `
+<p><b>Plus… que</b> : adjectif + <b>-er</b> + <b>dan</b>. <i>Gent is klein<b>er dan</b> Brussel.</i> Après un r, on ajoute <b>-der</b> : <i>duur → duur<b>der</b></i>.</p>
+<p><b>Aussi… que</b> : <b>even</b> + adjectif + <b>als</b>. <i>Antwerpen is <b>even</b> mooi <b>als</b> Gent.</i></p>
+<p><b>Le plus</b> : <b>het</b> + adjectif + <b>-st</b>. <i>Deze is <b>het</b> goedkoop<b>st</b>.</i> Devant un nom : <b>de / het</b> + adjectif + <b>-ste</b>. <i>de mooi<b>ste</b> stad</i>.</p>
+<p><b>Irréguliers</b> : goed → <b>beter</b> → <b>best</b>, veel → <b>meer</b> → <b>meest</b>, weinig → <b>minder</b> → <b>minst</b>, graag → <b>liever</b> → <b>liefst</b>.</p>
+<p>Orthographe comme au pluriel : groot → <b>groter</b>, dik → <b>dikker</b>.</p>`,
+    bank: [
+      { q: 'Brussel is ___ dan Gent.', a: ['groter'], hint: 'groot, comparatif' },
+      { q: 'Een taxi is ___ dan de tram.', a: ['duurder'], hint: 'duur, comparatif (après r : -der)' },
+      { q: 'Deze koffie is ___ dan gisteren.', a: ['beter'], hint: 'goed, comparatif' },
+      { q: 'Ik drink ___ thee dan koffie.', a: ['liever'], hint: 'graag, comparatif (je préfère)' },
+      { q: 'Antwerpen is even mooi ___ Gent.', a: ['als'], opts: ['als', 'dan'] },
+      { q: 'Mijn broer is ouder ___ ik.', a: ['dan'], opts: ['dan', 'als'] },
+      { q: 'Brugge is de ___ stad van België.', a: ['mooiste'], hint: 'mooi, superlatif devant un nom' },
+      { q: 'Voor mij is Messi de ___ speler van de wereld.', a: ['beste'], hint: 'goed, superlatif devant un nom' },
+      { q: 'Vandaag is het ___ dan gisteren.', a: ['kouder', 'warmer'], hint: 'koud ou warm, comparatif' },
+      { q: 'Deze week heb ik ___ tijd dan vorige week.', a: ['minder', 'meer'], hint: 'weinig ou veel, comparatif' },
+    ],
+    speak: ['Vergelijk Brussel en Gent: groter, mooier, duurder…', 'Wat eet je liever: frietjes of pizza? Waarom?'],
+  };
+
+  T.bijzin = {
+    label: 'Omdat, dat, als : le verbe à la fin', level: 'A2',
+    hint: 'Mot de liaison ou place du verbe',
+    fiche: `
+<p>Après <b>omdat</b> (parce que), <b>dat</b> (que), <b>als</b> (si, quand), <b>wanneer</b> (quand) et <b>of</b> (si : « je ne sais pas si… »), le verbe conjugué part <b>à la fin</b> de la phrase.</p>
+<p><i>Ik leer Nederlands. Ik woon in België.</i> → <i>Ik leer Nederlands <b>omdat</b> ik in België <b>woon</b>.</i></p>
+<p>Avec deux verbes, les deux vont à la fin : <i>…omdat ik morgen <b>moet werken</b>.</i></p>
+<p><b>Want</b> (car), <b>en</b>, <b>maar</b> et <b>of</b> (ou) ne changent rien à l’ordre : <i>Ik blijf thuis, <b>want</b> ik <b>ben</b> ziek.</i></p>
+<p>Astuce : <b>omdat</b> envoie le verbe au bout, <b>want</b> le laisse à sa place. Même sens, ordre différent.</p>`,
+    bank: [
+      { q: 'Ik leer Nederlands ___ ik in België woon.', a: ['omdat'], opts: ['omdat', 'want'], expl: 'Le verbe woon est à la fin : omdat.' },
+      { q: 'Ik blijf thuis, ___ ik ben ziek.', a: ['want'], opts: ['want', 'omdat'], expl: 'Le verbe ben reste à sa place : want.' },
+      { q: 'Ik denk ___ het morgen regent.', a: ['dat'], hint: '« que »' },
+      { q: 'Ik weet niet ___ hij vanavond komt.', a: ['of'], hint: '« si » (je ne sais pas si…)' },
+      { q: '___ het mooi weer is, gaan we fietsen.', a: ['als'], hint: '« si » (condition)' },
+      { q: 'Ik ben moe omdat ik de hele dag ___.', a: ['werk'], hint: 'werken, ik (verbe à la fin)' },
+      { q: 'Ik kom niet, omdat ik morgen vroeg moet ___.', a: ['werken'], hint: 'Deuxième verbe (infinitif), à la fin' },
+      { q: 'Ze zegt dat ze geen tijd ___.', a: ['heeft'], hint: 'hebben, zij (elle), verbe à la fin' },
+      { q: 'Ik ga naar Gent, ___ ik wil mijn vrienden zien.', a: ['want'], opts: ['want', 'omdat'], expl: 'Wil reste juste après ik : want.' },
+      { q: 'Bel me ___ je in Brussel bent.', a: ['als', 'wanneer'], hint: '« quand » (dans le futur)' },
+    ],
+    speak: ['Waarom leer je Nederlands? Antwoord met omdat.', 'Wat doe je als het regent?'],
+  };
+
+  const ORDER = ['zijn_hebben', 'presens', 'vragen', 'de_het', 'negatie', 'getallen', 'modaal', 'woordvolgorde', 'bezittelijk', 'meervoud', 'registro', 'perfectum', 'imperfectum', 'bijvoeglijk', 'vergelijken', 'scheidbaar', 'bijzin'];
   const EXTRA_TOPICS = { vocabulario: 'Vocabulaire', pronunciacion: 'Prononciation', otro: 'Autre' };
 
   global.GRAMMAR = { TOPICS: T, ORDER, EXTRA_TOPICS };

@@ -164,4 +164,39 @@ window.LESSONS = {
       { t: 'quiz', q: 'Ik heb je gisteren ___.', hint: 'opbellen, participe', opts: ['opgebeld', 'geopbeld', 'opbeld'], a: 'opgebeld', expl: 'Je t’ai appelé hier.', fr: 'Dernière question.' },
     ],
   },
+
+  imperfectum: {
+    yt: 'néerlandais imperfectum imparfait cours',
+    scenes: [
+      { t: 'title', h: 'L’imperfectum', sub: 'Ik was, ik had, ik werkte', fr: 'Pour raconter le passé, surtout avec être, avoir, devoir et pouvoir.' },
+      { t: 'ex', h: 'Les trois plus utiles', ex: [['Ik *was* moe.', 'J’étais fatigué.'], ['Ik *had* geen tijd.', 'Je n’avais pas le temps.'], ['Ik *moest* werken.', 'Je devais travailler.']], fr: 'À l’oral, ces trois formes reviennent tout le temps.' },
+      { t: 'quiz', q: 'Gisteren ___ ik ziek.', hint: 'zijn, ik, passé', opts: ['was', 'waren', 'ben'], a: 'was', expl: 'Gisteren was ik ziek : hier, j’étais malade.', fr: 'À toi.' },
+      { t: 'conj', verb: 'werk|en', vfr: 'travailler', rows: [['ik', 'werk|te', 'je travaillais'], ['jij', 'werk|te', 'tu travaillais'], ['hij / zij', 'werk|te', 'il, elle travaillait'], ['wij', 'werk|ten', 'nous travaillions'], ['zij', 'werk|ten', 'ils travaillaient']], fr: 'Deux formes seulement : -te au singulier, -ten au pluriel.' },
+      { t: 'tip', tip: '<b>’t kofschip</b> : si le radical finit par t, k, f, s, ch ou p, on ajoute <b>-te</b>. Sinon, <b>-de</b>.', ex: [['ik *werkte*', 'werk finit par k : -te'], ['ik *woonde*', 'woon finit par n : -de']], fr: 'Les consonnes du mot kofschip donnent un t.' },
+      { t: 'quiz', q: 'Vorig jaar ___ wij in Gent.', hint: 'wonen, wij, passé', opts: ['woonden', 'woonten', 'wonen'], a: 'woonden', expl: 'Woon finit par n : -den.', fr: 'Dernière question.' },
+    ],
+  },
+
+  vergelijken: {
+    yt: 'néerlandais comparatif superlatif groter dan',
+    scenes: [
+      { t: 'title', h: 'Comparer', sub: 'groter, mooiste, beter', fr: 'On ajoute -er pour comparer et -st pour le superlatif, un peu comme en anglais.' },
+      { t: 'ex', h: 'Plus, aussi', ex: [['Brussel is *groter dan* Gent.', 'Bruxelles est plus grande que Gand.'], ['Een taxi is *duurder dan* de tram.', 'Un taxi est plus cher que le tram.'], ['Antwerpen is *even* mooi *als* Gent.', 'Anvers est aussi belle que Gand.']], fr: 'Dan après -er, als après even.' },
+      { t: 'quiz', q: 'Mijn zus is ouder ___ ik.', hint: '« que » après un comparatif', opts: ['dan', 'als'], a: 'dan', expl: 'Ma sœur est plus âgée que moi.', fr: 'À toi.' },
+      { t: 'tip', tip: 'Quatre irréguliers à retenir : <b>goed → beter → best</b>, <b>veel → meer → meest</b>, <b>graag → liever → liefst</b>, <b>weinig → minder → minst</b>.', ex: [['Ik drink *liever* thee.', 'Je préfère boire du thé.'], ['Dit is de *beste* friet van Gent.', 'Ce sont les meilleures frites de Gand.']], fr: 'Liever est très utile pour dire ce que tu préfères.' },
+      { t: 'quiz', q: 'Brugge is de ___ stad van België.', hint: 'mooi, superlatif devant un nom', opts: ['mooiste', 'mooier', 'mooist'], a: 'mooiste', expl: 'Bruges est la plus belle ville de Belgique.', fr: 'Dernière question.' },
+    ],
+  },
+
+  bijzin: {
+    yt: 'néerlandais omdat want dat ordre des mots bijzin',
+    scenes: [
+      { t: 'title', h: 'Omdat, dat, als', sub: 'Le verbe part à la fin', fr: 'Après certains petits mots, le verbe conjugué saute à la fin de la phrase.' },
+      { t: 'move', from: 'Ik woon in Gent.', to: 'Ik leer Nederlands omdat ik in Gent *woon*.', note: 'Omdat envoie le verbe au bout de la phrase.', fr: 'Écoute où tombe woon.' },
+      { t: 'quiz', q: 'Ik ben blij omdat ik vandaag vrij ___.', hint: 'zijn, ik, verbe à la fin', opts: ['ben', 'is', 'zijn'], a: 'ben', expl: 'Je suis content parce que je suis libre aujourd’hui.', fr: 'À toi.' },
+      { t: 'vs', a: { h: 'OMDAT', sub: 'verbe à la fin', ex: [['Ik blijf thuis *omdat* ik ziek *ben*.', 'parce que je suis malade']] }, b: { h: 'WANT', sub: 'ordre normal', ex: [['Ik blijf thuis, *want* ik *ben* ziek.', 'car je suis malade']] }, fr: 'Même sens, mais want ne touche pas à l’ordre des mots.' },
+      { t: 'ex', h: 'Dat, als, of', ex: [['Ik denk *dat* het regent.', 'Je pense qu’il pleut.'], ['Ik weet niet *of* hij komt.', 'Je ne sais pas s’il vient.'], ['*Als* het mooi weer is, fiets ik.', 'S’il fait beau, je fais du vélo.']], fr: 'Dat, als et of fonctionnent comme omdat. Remarque : après une partie avec als, le verbe principal passe devant le sujet (fiets ik).' },
+      { t: 'quiz', q: 'Ik blijf thuis, ___ het regent.', hint: 'Le verbe regent est à la fin', opts: ['omdat', 'want'], a: 'omdat', expl: 'Le verbe est à la fin : omdat.', fr: 'Dernière question.' },
+    ],
+  },
 };

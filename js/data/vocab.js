@@ -334,6 +334,140 @@ een babbeltje slaan | taper la causette (BE) | wat praten
 Santé! | Santé ! (BE) | Proost!; Gezondheid!
 Merci! | Merci ! (BE) | Dank je wel!
 ` },
+    winkel: { label: 'Faire les courses', prio: 2, words: `
+de kassa | la caisse
+met de kaart | par carte | met bancontact
+contant | en liquide | cash
+Hoeveel kost dat? | Combien ça coûte ? | Wat kost dat?
+Dat is duur | C'est cher | prijzig
+Dat is goedkoop | C'est bon marché | niet duur
+de zak | le sac | het zakje; de tas
+een kilo | un kilo
+een stuk | un morceau | een stukje
+Nog iets? | Autre chose ? | Anders nog iets?
+Nee, dat is alles | Non, c'est tout | Dat was het
+de slager | le boucher, la boucherie | de beenhouwer (Flandre)
+open | ouvert
+gesloten | fermé | dicht
+de korting | la réduction | de promotie
+het kasticket | le ticket de caisse (Flandre) | het bonnetje
+Ik kijk even rond | Je regarde juste
+Hebt u...? | Avez-vous... ? | Heeft u...?
+` },
+    lichaam: { label: 'Corps & santé', prio: 2, words: `
+het hoofd | la tête
+de arm | le bras
+de hand | la main
+het been | la jambe
+de voet | le pied
+de buik | le ventre
+de rug | le dos
+de keel | la gorge
+het oog | l'œil | de ogen (les yeux)
+de tand | la dent
+Ik ben ziek | Je suis malade | Ik voel me niet goed
+Ik heb pijn | J'ai mal
+Ik heb hoofdpijn | J'ai mal à la tête
+Ik heb koorts | J'ai de la fièvre
+de dokter | le médecin | de huisarts
+Beterschap! | Bon rétablissement ! | Word snel beter!
+de neus | le nez
+het oor | l'oreille | de oren (les oreilles)
+` },
+    kleren: { label: 'Vêtements & couleurs', prio: 2, words: `
+de kleren | les vêtements | de kleding
+de broek | le pantalon
+het hemd | la chemise | het overhemd (Pays-Bas)
+de trui | le pull
+de jas | la veste, le manteau
+de schoenen | les chaussures
+de rok | la jupe
+de jurk | la robe | het kleed (Flandre)
+de sjaal | l'écharpe
+de muts | le bonnet
+rood | rouge
+blauw | bleu
+groen | vert
+geel | jaune
+zwart | noir
+wit | blanc
+grijs | gris
+Mag ik dit passen? | Je peux essayer ceci ? | Kan ik dit passen?
+Welke maat? | Quelle taille ?
+` },
+    vrijetijd: { label: 'Loisirs & sorties', prio: 2, words: `
+de vrije tijd | le temps libre
+wandelen | se promener | een wandeling maken
+zwemmen | nager
+naar muziek luisteren | écouter de la musique
+een film kijken | regarder un film | naar een film kijken
+uitgaan | sortir (le soir)
+op café gaan | aller au café (Flandre) | iets gaan drinken
+het concert | le concert
+het museum | le musée
+Ik doe graag... | J'aime faire...
+Heb je zin om...? | Tu as envie de... ? | Zin in...?
+Goed idee! | Bonne idée !
+Ik kan niet | Je ne peux pas | Het lukt me niet
+afspreken | se donner rendez-vous | een afspraak maken
+Wanneer spreken we af? | On se voit quand ?
+Tot dan! | À plus tard (au moment convenu) !
+tennissen | jouer au tennis
+koken | cuisiner
+` },
+    gevoel: { label: 'Émotions & réactions', prio: 2, words: `
+boos | fâché | kwaad
+verdrietig | triste
+bang | qui a peur | Ik ben bang (j'ai peur)
+nerveus | nerveux, stressé | gestrest
+Ik heb het druk | Je suis occupé | Ik heb veel werk
+Het gaat niet zo goed | Ça ne va pas très bien
+Wat jammer! | Dommage ! | Jammer!
+Wat leuk! | Super, chouette ! | Fijn!
+Geen probleem | Pas de problème | Geen zorgen
+Het maakt niet uit | Ça ne fait rien, peu importe | Dat maakt niet uit
+Ik vind het leuk | J'aime bien ça
+Ik vind het niet leuk | Je n'aime pas ça
+Echt? | Vraiment ? | Meen je dat?
+tevreden | satisfait
+verrast | surpris
+` },
+    geld: { label: 'Banque & argent', prio: 2, words: `
+de bankkaart | la carte bancaire | de bancontactkaart
+de geldautomaat | le distributeur de billets | de bankautomaat
+geld afhalen | retirer de l'argent
+overschrijven | virer (de l'argent) | een overschrijving doen
+sparen | épargner
+lenen | emprunter, prêter
+het loon | le salaire | het salaris
+de prijs | le prix
+het muntstuk | la pièce de monnaie | de munt
+het briefje | le billet | het bankbiljet
+de rente | les intérêts | de interest
+gratis | gratuit
+het wisselgeld | la monnaie (rendue)
+de pincode | le code secret
+de factuur | la facture
+kosten | coûter
+betalen met de gsm | payer avec le téléphone (Flandre) | betalen met je telefoon
+` },
+    verbinding: { label: 'Petits mots pour relier', prio: 2, words: `
+en | et
+maar | mais
+of | ou
+want | car
+omdat | parce que
+dus | donc
+ook | aussi
+eerst | d'abord
+daarna | ensuite, après | dan; vervolgens
+toen | alors, à ce moment-là (passé)
+misschien | peut-être
+natuurlijk | bien sûr | uiteraard
+eigenlijk | en fait
+bijvoorbeeld | par exemple
+zeker | sûrement, certainement | zeker weten!
+` },
   };
 
   const THEMES = {};

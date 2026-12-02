@@ -115,7 +115,7 @@
   // ---------- Entraîneur (interface commune utilisée par app.js) ----------
   const TRAIN = ['presens', 'vraag', 'perfectum', 'toekomst', 'imperfectum'];
   const NAMES = { presens: 'Présent (presens)', vraag: 'Question (inversion)', perfectum: 'Passé composé (perfectum)', toekomst: 'Futur proche (gaan + inf.)', imperfectum: 'Imparfait (imperfectum)' };
-  const TOPIC = { presens: 'presens', vraag: 'vragen', perfectum: 'perfectum', toekomst: 'woordvolgorde', imperfectum: 'perfectum' };
+  const TOPIC = { presens: 'presens', vraag: 'vragen', perfectum: 'perfectum', toekomst: 'woordvolgorde', imperfectum: 'imperfectum' };
   const PRIORITY = ['presens', 'vraag', 'perfectum', 'toekomst', 'imperfectum'];
   // « zij » est ambigu (elle / ils) : la précision entre parenthèses est retirée dans les phrases
   const SUBJ = [['ik'], ['jij', 'u'], ['hij', 'zij (elle)', 'mijn collega', 'Anna'], ['wij'], ['jullie'], ['zij (ils)', 'mijn ouders']];
@@ -155,13 +155,14 @@
     return { kind: 'bare', tense, verb: v.inf, p, prompt: `${label} · ${v.inf}`, sub: `${NAMES[tense]} · ${v.fr}`, a, full: `${cap(subj)} ${sentence}.`, placeholder: tense === 'perfectum' ? 'ex. : heb gewerkt' : tense === 'toekomst' ? 'ex. : ga werken' : 'Forme conjuguée' };
   }
 
-  // Exercices générés pour les points de grammaire (présent uniquement, ordre simple sujet + verbe + complément)
+  // Exercices générés pour les points de grammaire (présent ou imperfectum, ordre simple sujet + verbe + complément)
   function genItem(g, { pick }) {
+    const tense = g && g.tenses && g.tenses.includes('imperfectum') ? 'imperfectum' : 'presens';
     const v = pick(VERBS.filter(x => !x.sep));
     const p = pick(PERSON_WEIGHTS);
     const label = pick(SUBJ[p]), subj = bare(label);
-    const a = presentAll(v, p).concat(subj === 'u' && v.inf === 'hebben' ? ['heeft'] : []);
-    return { q: `${cap(label)} (${v.inf}) ___ ${v.c}.`, hint: `${v.inf} (${v.fr}) au présent`, a, verb: v.inf, tense: 'presens', p };
+    const a = tense === 'imperfectum' ? formsOf(v, tense, p) : presentAll(v, p).concat(subj === 'u' && v.inf === 'hebben' ? ['heeft'] : []);
+    return { q: `${cap(label)} (${v.inf}) ___ ${v.c}.`, hint: `${v.inf} (${v.fr}) ${tense === 'imperfectum' ? 'à l’imperfectum (passé)' : 'au présent'}`, a, verb: v.inf, tense, p };
   }
 
   function itemTable(it) {
